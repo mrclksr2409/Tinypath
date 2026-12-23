@@ -1,0 +1,101 @@
+/* Tinypath: layout only, colors and components come from WP-Backend UI. */
+
+.wp-list-table .column-slug { width: 21%; }
+.wp-list-table .column-copy { width: 250px; }
+.wp-list-table .column-category { width: 100px; }
+.wp-list-table .column-clicks { width: 70px; }
+.wp-list-table .column-created_at { width: 100px; }
+
+.wp-list-table .row-title {
+	overflow-wrap: anywhere;
+}
+
+.tinypath-visit {
+	opacity: 0;
+}
+
+.tinypath-visit .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: -2px;
+}
+
+tr:hover .tinypath-visit,
+.tinypath-visit:focus {
+	opacity: 1;
+}
+
+.tinypath-copy__label {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 11px;
+	color: var(--wpb-text-subtle);
+}
+
+.tinypath-copy__row {
+	display: flex;
+	gap: 4px;
+}
+
+.wpb-admin .wrap .tinypath-copy__row input {
+	flex: 1;
+	min-width: 0;
+	font-size: 12px;
+}
+
+.wpb-admin .wrap .tinypath-copy__row .button {
+	padding: 0 8px;
+}
+
+.wpb-admin .wrap .tinypath-copy__row .button .dashicons {
+	margin-right: 0;
+}
+
+.tinypath-target {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tinypath-slug {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tinypath-slug__base {
+	color: var(--wpb-text-muted);
+	overflow-wrap: anywhere;
+}
+
+.wpb-admin .wrap .tinypath-slug input {
+	flex: 1;
+	min-width: 0;
+}
+
+.tinypath-categories {
+	max-height: 240px;
+	margin-bottom: 16px;
+	overflow-y: auto;
+}
+
+.tinypath-categories label {
+	display: block;
+	padding: 4px 2px;
+}
+
+@media screen and (max-width: 782px) {
+	.wp-list-table .column-slug,
+	.wp-list-table .column-copy,
+	.wp-list-table .column-category,
+	.wp-list-table .column-clicks,
+	.wp-list-table .column-created_at { width: auto; }
+
+	.tinypath-visit { opacity: 1; }
+
+	.tinypath-slug { flex-wrap: wrap; }
+
+	.tinypath-slug__base { flex-basis: 100%; }
+}

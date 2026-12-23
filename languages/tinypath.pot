@@ -1,0 +1,470 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Tinypath package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Tinypath 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mrclksr2409/Tinypath/issues\n"
+"POT-Creation-Date: 2026-12-23 13:39+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: includes/class-tinypath-admin.php:87 includes/class-tinypath-admin.php:235
+msgid "Short Links"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:87 includes/views/edit.php:33
+msgid "All Links"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:88
+#: includes/class-tinypath-links-list-table.php:49 includes/views/edit.php:81
+msgid "Short Link"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:88
+msgid "Add New"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:89 includes/class-tinypath.php:72
+msgid "Link Categories"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:89
+#: includes/class-tinypath-links-list-table.php:52 includes/views/edit.php:142
+#: includes/views/edit.php:145
+msgid "Categories"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:90 includes/views/settings.php:31
+msgid "Tinypath Settings"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:90 includes/class-tinypath-admin.php:126
+msgid "Settings"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:147
+msgid "Delete the selected short links permanently?"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:176
+msgid "Links per page"
+msgstr ""
+
+#. translators: %s: site URL
+#: includes/class-tinypath-admin.php:237
+#, php-format
+msgid "Short links on %s"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:242
+#: includes/class-tinypath-links-list-table.php:189 includes/views/edit.php:39
+msgid "Add New Link"
+msgstr ""
+
+#. translators: %s: number of links
+#: includes/class-tinypath-admin.php:255
+#, php-format
+msgid "%s link deleted."
+msgid_plural "%s links deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-tinypath-admin.php:261
+msgid "Search links"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:279
+msgid "This short link does not exist (anymore)."
+msgstr ""
+
+#: includes/class-tinypath-admin.php:288
+msgid "You are not allowed to edit short links."
+msgstr ""
+
+#: includes/class-tinypath-admin.php:463
+msgid "Links"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:518
+msgid ""
+"Short links need pretty permalinks. Please choose a structure other than "
+"\"Plain\" under Settings → Permalinks."
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:50
+msgid "Copy Link"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:51
+msgid "Target URL"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:53 includes/views/edit.php:133
+msgid "Clicks"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:54
+msgid "Date"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:87
+#: includes/class-tinypath-links-list-table.php:256
+msgid "Delete"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:165
+msgid "Filter by category"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:171
+msgid "All link categories"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:178
+msgid "Filter"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:188
+msgid "No short links found."
+msgstr ""
+
+#. translators: %s: slug
+#: includes/class-tinypath-links-list-table.php:203
+#, php-format
+msgid "Select /%s"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:219
+msgid "Open short link in a new tab"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:250
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: slug
+#: includes/class-tinypath-links-list-table.php:255
+#, php-format
+msgid "Delete the short link /%s permanently?"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:311
+msgid "Switch between URL, HTML and shortcode"
+msgstr ""
+
+#: includes/class-tinypath-links-list-table.php:312
+msgid "Copy to clipboard"
+msgstr ""
+
+#: includes/class-tinypath-links.php:69
+msgid ""
+"The short link contains no valid characters. Allowed are letters, numbers "
+"and - _ . /"
+msgstr ""
+
+#: includes/class-tinypath-links.php:71
+msgid "The short link is too long (maximum 191 characters)."
+msgstr ""
+
+#: includes/class-tinypath-links.php:73
+msgid ""
+"This short link is reserved by WordPress or already exists as a file or "
+"directory on the server."
+msgstr ""
+
+#: includes/class-tinypath-links.php:77
+msgid "This short link already exists."
+msgstr ""
+
+#: includes/class-tinypath-links.php:82
+msgid "Please enter a valid target URL (http or https)."
+msgstr ""
+
+#: includes/class-tinypath-links.php:84
+msgid "The short link must not redirect to itself."
+msgstr ""
+
+#: includes/class-tinypath-links.php:115
+msgid "The link could not be saved in the database."
+msgstr ""
+
+#: includes/class-tinypath-options.php:102
+msgid "Header: 301 Permanent"
+msgstr ""
+
+#: includes/class-tinypath-options.php:103
+msgid "Header: 302 Found"
+msgstr ""
+
+#: includes/class-tinypath-options.php:104
+msgid "Header: 307 Temporary"
+msgstr ""
+
+#: includes/class-tinypath-options.php:105
+msgid "HTML: Meta Refresh"
+msgstr ""
+
+#: includes/class-tinypath-options.php:116
+msgid "Link URL"
+msgstr ""
+
+#: includes/class-tinypath-options.php:117
+msgid "Link HTML"
+msgstr ""
+
+#: includes/class-tinypath-options.php:118
+msgid "Shortcode"
+msgstr ""
+
+#: includes/class-tinypath.php:73
+msgid "Link Category"
+msgstr ""
+
+#: includes/class-tinypath.php:74
+msgid "Search Categories"
+msgstr ""
+
+#: includes/class-tinypath.php:76
+msgid "All Categories"
+msgstr ""
+
+#: includes/class-tinypath.php:77
+msgid "Edit Category"
+msgstr ""
+
+#: includes/class-tinypath.php:78
+msgid "Update Category"
+msgstr ""
+
+#: includes/class-tinypath.php:79 includes/views/edit.php:152
+msgid "Add New Category"
+msgstr ""
+
+#: includes/class-tinypath.php:80
+msgid "New Category Name"
+msgstr ""
+
+#: includes/class-tinypath.php:81
+msgid "No categories found."
+msgstr ""
+
+#: includes/class-tinypath.php:82
+msgid "&larr; Go to Categories"
+msgstr ""
+
+#: includes/views/edit.php:23 includes/views/settings.php:59
+msgid "New Window"
+msgstr ""
+
+#: includes/views/edit.php:23 includes/views/settings.php:59
+msgid "Open the link in a new window or tab."
+msgstr ""
+
+#: includes/views/edit.php:24 includes/views/settings.php:60
+msgid "Nofollow Link"
+msgstr ""
+
+#: includes/views/edit.php:24 includes/views/settings.php:60
+msgid "Add rel=\"nofollow\" to the link, so search engines do not follow it."
+msgstr ""
+
+#: includes/views/edit.php:25 includes/views/settings.php:61
+msgid "Forward Parameters"
+msgstr ""
+
+#: includes/views/edit.php:25 includes/views/settings.php:61
+msgid "Pass GET parameters of the short link on to the target URL."
+msgstr ""
+
+#: includes/views/edit.php:26 includes/views/settings.php:62
+msgid "Remove Referrer"
+msgstr ""
+
+#: includes/views/edit.php:26 includes/views/settings.php:62
+msgid ""
+"Add rel=\"noreferrer\" to the link and send the redirect with the \"no-"
+"referrer\" policy."
+msgstr ""
+
+#: includes/views/edit.php:45
+msgid "Edit Short Link"
+msgstr ""
+
+#: includes/views/edit.php:45
+msgid "Add New Short Link"
+msgstr ""
+
+#: includes/views/edit.php:59
+msgid "Short link created."
+msgstr ""
+
+#: includes/views/edit.php:59
+msgid "Short link updated."
+msgstr ""
+
+#. translators: %s: title of a post or page
+#: includes/views/edit.php:64
+#, php-format
+msgid ""
+"This short link has the same address as \"%s\". The short link takes "
+"precedence, that content can no longer be reached here."
+msgstr ""
+
+#: includes/views/edit.php:73
+msgid "Link settings"
+msgstr ""
+
+#: includes/views/edit.php:74
+msgid "Redirection"
+msgstr ""
+
+#: includes/views/edit.php:75
+msgid "Advanced"
+msgstr ""
+
+#: includes/views/edit.php:86
+msgid "Copy"
+msgstr ""
+
+#: includes/views/edit.php:89
+msgid ""
+"Slashes are allowed, e.g. download/brochure. Leave empty to create a random "
+"short link."
+msgstr ""
+
+#: includes/views/edit.php:92
+msgid "Redirect To"
+msgstr ""
+
+#: includes/views/edit.php:94
+msgid "The short link redirects to this URL."
+msgstr ""
+
+#: includes/views/edit.php:97 includes/views/settings.php:52
+msgid "Redirection Method"
+msgstr ""
+
+#: includes/views/edit.php:110
+msgid "Title"
+msgstr ""
+
+#: includes/views/edit.php:112
+msgid "Title attribute of the link."
+msgstr ""
+
+#: includes/views/edit.php:115
+msgid "Anchor Text"
+msgstr ""
+
+#: includes/views/edit.php:117
+msgid "Link text when the shortcode is used without its own text."
+msgstr ""
+
+#: includes/views/edit.php:130
+msgid "Publish"
+msgstr ""
+
+#: includes/views/edit.php:135
+msgid "Created"
+msgstr ""
+
+#: includes/views/edit.php:139
+msgid "Update"
+msgstr ""
+
+#: includes/views/edit.php:139
+msgid "Create Link"
+msgstr ""
+
+#: includes/views/edit.php:154
+msgid "Created when saving. Separate several with commas."
+msgstr ""
+
+#: includes/views/settings.php:32
+msgid "Defaults for new links, click counting and updates"
+msgstr ""
+
+#: includes/views/settings.php:45
+msgid "Link Defaults"
+msgstr ""
+
+#: includes/views/settings.php:46
+msgid ""
+"Preselected options for new short links. They can be changed for each link."
+msgstr ""
+
+#: includes/views/settings.php:53
+msgid "Default redirection method for new links."
+msgstr ""
+
+#: includes/views/settings.php:56
+msgid "Link Options"
+msgstr ""
+
+#: includes/views/settings.php:67
+msgid "Link Preview"
+msgstr ""
+
+#: includes/views/settings.php:68
+msgid "Format shown first in the copy field of the link list."
+msgstr ""
+
+#: includes/views/settings.php:73
+msgid "General"
+msgstr ""
+
+#: includes/views/settings.php:77
+msgid "Click Counting"
+msgstr ""
+
+#: includes/views/settings.php:78
+msgid "Ignore bots"
+msgstr ""
+
+#: includes/views/settings.php:78
+msgid ""
+"Do not count search engines, link previews and other automated requests."
+msgstr ""
+
+#: includes/views/settings.php:81
+msgid "Update Channel"
+msgstr ""
+
+#: includes/views/settings.php:87
+msgid "Stable (GitHub releases)"
+msgstr ""
+
+#: includes/views/settings.php:88
+msgid "Beta (beta branch)"
+msgstr ""
+
+#: includes/views/settings.php:90
+msgid ""
+"The beta channel offers updates from the current state of the beta branch. "
+"These versions may be unstable. Switching back to stable does not downgrade: "
+"the next stable release is installed once its version is higher."
+msgstr ""
+
+#: includes/views/settings.php:96
+msgid "Uninstall"
+msgstr ""
+
+#: includes/views/settings.php:97
+msgid "Delete all data"
+msgstr ""
+
+#: includes/views/settings.php:97
+msgid ""
+"Remove all short links, categories and settings when the plugin is deleted."
+msgstr ""
