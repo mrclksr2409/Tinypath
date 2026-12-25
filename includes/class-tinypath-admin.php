@@ -16,6 +16,7 @@ class Tinypath_Admin {
 
 	const PAGE_LIST     = 'tinypath';
 	const PAGE_EDIT     = 'tinypath-edit';
+	const PAGE_IMPORT   = 'tinypath-import';
 	const PAGE_SETTINGS = 'tinypath-settings';
 	const CAPABILITY    = 'manage_options';
 	const PER_PAGE      = 'tinypath_links_per_page';
@@ -49,7 +50,7 @@ class Tinypath_Admin {
 
 		wpb_admin_ui_register(
 			array(
-				'pages'   => array( self::PAGE_LIST, self::PAGE_EDIT, self::PAGE_SETTINGS ),
+				'pages'   => array( self::PAGE_LIST, self::PAGE_EDIT, self::PAGE_IMPORT, self::PAGE_SETTINGS ),
 				'screens' => array( 'edit-' . $taxonomy ),
 			)
 		);
@@ -85,12 +86,14 @@ class Tinypath_Admin {
 	public function register_menu() {
 		$list = add_menu_page( 'Tinypath', 'Tinypath', self::CAPABILITY, self::PAGE_LIST, array( $this, 'render_list' ), 'dashicons-admin-links', 58 );
 		add_submenu_page( self::PAGE_LIST, __( 'Short Links', 'tinypath' ), __( 'All Links', 'tinypath' ), self::CAPABILITY, self::PAGE_LIST, array( $this, 'render_list' ) );
-		$edit = add_submenu_page( self::PAGE_LIST, __( 'Short Link', 'tinypath' ), __( 'Add New', 'tinypath' ), self::CAPABILITY, self::PAGE_EDIT, array( $this, 'render_edit' ) );
+		$edit   = add_submenu_page( self::PAGE_LIST, __( 'Short Link', 'tinypath' ), __( 'Add New', 'tinypath' ), self::CAPABILITY, self::PAGE_EDIT, array( $this, 'render_edit' ) );
+		$import = add_submenu_page( self::PAGE_LIST, __( 'Import Links', 'tinypath' ), __( 'Import', 'tinypath' ), self::CAPABILITY, self::PAGE_IMPORT, array( $this, 'render_import' ) );
 		add_submenu_page( self::PAGE_LIST, __( 'Link Categories', 'tinypath' ), __( 'Categories', 'tinypath' ), self::CAPABILITY, 'edit-tags.php?taxonomy=' . Tinypath_Links::TAXONOMY );
 		add_submenu_page( self::PAGE_LIST, __( 'Tinypath Settings', 'tinypath' ), __( 'Settings', 'tinypath' ), self::CAPABILITY, self::PAGE_SETTINGS, array( $this, 'render_settings' ) );
 
 		add_action( 'load-' . $list, array( $this, 'load_list' ) );
 		add_action( 'load-' . $edit, array( $this, 'load_edit' ) );
+		add_action( 'load-' . $import, array( $this, 'load_import' ) );
 	}
 
 	/**
@@ -135,7 +138,7 @@ class Tinypath_Admin {
 	public function enqueue_assets() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing check.
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-		if ( ! in_array( $page, array( self::PAGE_LIST, self::PAGE_EDIT ), true ) ) {
+		if ( ! in_array( $page, array( self::PAGE_LIST, self::PAGE_EDIT, self::PAGE_IMPORT ), true ) ) {
 			return;
 		}
 
@@ -239,6 +242,10 @@ class Tinypath_Admin {
 					'version'  => TINYPATH_VERSION,
 					'actions'  => array(
 						array(
+							'label' => __( 'Import', 'tinypath' ),
+							'url'   => self::url( self::PAGE_IMPORT ),
+						),
+						array(
 							'label'   => __( 'Add New Link', 'tinypath' ),
 							'url'     => self::url( self::PAGE_EDIT ),
 							'primary' => true,
@@ -292,7 +299,7 @@ class Tinypath_Admin {
 		$input = (array) wp_unslash( $_POST['tinypath'] );
 		$input = array_filter( $input, 'is_scalar' );
 		$data  = array();
-		foreach ( array_keys( $this->default_values() ) as $key ) {
+		foreach ( array_keys( Tinypath_Links::default_values() ) as $key ) {
 			$data[ $key ] = isset( $input[ $key ] ) ? (string) $input[ $key ] : '';
 		}
 		$categories = isset( $_POST['tinypath_categories'] ) ? array_filter( array_map( 'absint', (array) wp_unslash( $_POST['tinypath_categories'] ) ) ) : array();
@@ -309,14 +316,7 @@ class Tinypath_Admin {
 			return;
 		}
 
-		foreach ( array_filter( array_map( 'trim', explode( ',', $new_names ) ) ) as $name ) {
-			$term = term_exists( $name, Tinypath_Links::TAXONOMY );
-			$term = $term ? $term : wp_insert_term( $name, Tinypath_Links::TAXONOMY );
-			if ( ! is_wp_error( $term ) ) {
-				$categories[] = (int) $term['term_id'];
-			}
-		}
-		wp_set_object_terms( $saved, $categories, Tinypath_Links::TAXONOMY );
+		wp_set_object_terms( $saved, array_merge( $categories, Tinypath_Links::category_ids( $new_names ) ), Tinypath_Links::TAXONOMY );
 
 		wp_safe_redirect(
 			self::url(
@@ -340,26 +340,6 @@ class Tinypath_Admin {
 	}
 
 	/**
-	 * Values of the form for a new link.
-	 *
-	 * @return array
-	 */
-	private function default_values() {
-		$settings = Tinypath_Options::all();
-		return array(
-			'slug'           => '',
-			'target_url'     => '',
-			'redirect_type'  => $settings['redirect_type'],
-			'title'          => '',
-			'anchor_text'    => '',
-			'new_window'     => $settings['new_window'],
-			'nofollow'       => $settings['nofollow'],
-			'forward_params' => $settings['forward_params'],
-			'no_referrer'    => $settings['no_referrer'],
-		);
-	}
-
-	/**
 	 * Render the edit form.
 	 *
 	 * @return void
@@ -368,7 +348,7 @@ class Tinypath_Admin {
 		$id   = $this->current_link_id();
 		$link = $id ? Tinypath_Links::get( $id ) : null;
 
-		$values       = $link ? (array) $link : $this->default_values();
+		$values       = $link ? (array) $link : Tinypath_Links::default_values();
 		$selected     = $link ? wp_get_object_terms( $id, Tinypath_Links::TAXONOMY, array( 'fields' => 'ids' ) ) : array();
 		$new_category = '';
 		if ( null !== $this->submitted ) {
@@ -399,6 +379,89 @@ class Tinypath_Admin {
 	private function shadowed_content( $link ) {
 		$post_id = url_to_postid( Tinypath_Links::url( $link ) );
 		return $post_id ? get_the_title( $post_id ) : '';
+	}
+
+	// Import.
+
+	/**
+	 * Send the sample file or handle the upload before output starts.
+	 *
+	 * @return void
+	 */
+	public function load_import() {
+		require_once TINYPATH_DIR . 'includes/class-tinypath-importer.php';
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- download without side effects.
+		if ( isset( $_GET['sample'] ) ) {
+			nocache_headers();
+			header( 'Content-Type: text/csv; charset=utf-8' );
+			header( 'Content-Disposition: attachment; filename="tinypath-sample.csv"' );
+			echo Tinypath_Importer::sample_csv(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV file, not HTML.
+			exit;
+		}
+
+		if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+			return;
+		}
+
+		// PHP drops the whole request, including the nonce, if it exceeds post_max_size.
+		if ( empty( $_POST ) ) {
+			$result = new WP_Error( 'upload', __( 'The file is too large.', 'tinypath' ) );
+		} else {
+			check_admin_referer( 'tinypath_import' );
+			if ( ! current_user_can( self::CAPABILITY ) ) {
+				wp_die( esc_html__( 'You are not allowed to edit short links.', 'tinypath' ), '', array( 'response' => 403 ) );
+			}
+			$csv    = $this->uploaded_csv();
+			$result = is_wp_error( $csv ) ? $csv : Tinypath_Importer::import( $csv, ! empty( $_POST['tinypath_update'] ) );
+		}
+
+		// Redirect, so reloading the result page does not import the file again.
+		set_transient( $this->import_transient(), $result, 10 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( self::url( self::PAGE_IMPORT, array( 'imported' => 1 ) ) );
+		exit;
+	}
+
+	/**
+	 * Contents of the uploaded file. Nonce and capability are checked by load_import().
+	 *
+	 * @return string|WP_Error
+	 */
+	private function uploaded_csv() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- see above, paths are set by PHP.
+		$error = isset( $_FILES['tinypath_file']['error'] ) ? $_FILES['tinypath_file']['error'] : UPLOAD_ERR_NO_FILE;
+		if ( UPLOAD_ERR_NO_FILE === $error ) {
+			return new WP_Error( 'upload', __( 'Please choose a CSV file.', 'tinypath' ) );
+		}
+		if ( UPLOAD_ERR_INI_SIZE === $error || UPLOAD_ERR_FORM_SIZE === $error ) {
+			return new WP_Error( 'upload', __( 'The file is too large.', 'tinypath' ) );
+		}
+
+		$file = UPLOAD_ERR_OK === $error ? $_FILES['tinypath_file']['tmp_name'] : '';
+		$csv  = is_uploaded_file( $file ) ? file_get_contents( $file ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions -- local temporary file.
+		// phpcs:enable
+
+		return false === $csv ? new WP_Error( 'upload', __( 'The file could not be uploaded.', 'tinypath' ) ) : $csv;
+	}
+
+	/**
+	 * Name of the transient that holds the import result of the current user.
+	 *
+	 * @return string
+	 */
+	private function import_transient() {
+		return 'tinypath_import_' . get_current_user_id();
+	}
+
+	/**
+	 * Render the import page.
+	 *
+	 * @return void
+	 */
+	public function render_import() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		$result = isset( $_GET['imported'] ) ? get_transient( $this->import_transient() ) : false;
+		require TINYPATH_DIR . 'includes/views/import.php';
 	}
 
 	// Settings.

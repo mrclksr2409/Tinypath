@@ -51,6 +51,44 @@ class Tinypath_Links {
 	}
 
 	/**
+	 * Values of a new link, based on the settings.
+	 *
+	 * @return array
+	 */
+	public static function default_values() {
+		$settings = Tinypath_Options::all();
+		return array(
+			'slug'           => '',
+			'target_url'     => '',
+			'redirect_type'  => $settings['redirect_type'],
+			'title'          => '',
+			'anchor_text'    => '',
+			'new_window'     => $settings['new_window'],
+			'nofollow'       => $settings['nofollow'],
+			'forward_params' => $settings['forward_params'],
+			'no_referrer'    => $settings['no_referrer'],
+		);
+	}
+
+	/**
+	 * Category IDs for a list of names. Missing categories are created.
+	 *
+	 * @param string $names Names separated by commas.
+	 * @return int[]
+	 */
+	public static function category_ids( $names ) {
+		$ids = array();
+		foreach ( array_filter( array_map( 'trim', explode( ',', sanitize_text_field( $names ) ) ) ) as $name ) {
+			$term = term_exists( $name, self::TAXONOMY );
+			$term = $term ? $term : wp_insert_term( $name, self::TAXONOMY );
+			if ( ! is_wp_error( $term ) ) {
+				$ids[] = (int) $term['term_id'];
+			}
+		}
+		return $ids;
+	}
+
+	/**
 	 * Validate and save a link.
 	 *
 	 * @param array $data Unslashed input: slug, target_url, redirect_type, title, anchor_text and the boolean options.

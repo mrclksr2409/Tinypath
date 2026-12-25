@@ -18,6 +18,7 @@ Tinypath turns the domain WordPress runs on into a URL shortener. Create short l
 - **Link options** — title, anchor text, new window, nofollow, forward GET parameters, remove referrer.
 - **Categories**, search, sorting and bulk delete in the link list.
 - **Copy field** — copy each link as URL, HTML or shortcode.
+- **CSV import** — create or update many links at once, with a sample file to download.
 - **Link defaults** — preselected options for new links.
 - **Protection against mistakes** — duplicate slugs, WordPress paths, existing files and links to themselves are rejected; a warning is shown if a short link hides an existing page.
 - **Unified admin design** based on WP-Backend UI. German translation included.
@@ -39,6 +40,25 @@ Tinypath turns the domain WordPress runs on into a URL shortener. Create short l
 1. Go to **Tinypath → Add New**, enter the short link (or leave it empty for a random one) and the target URL.
 2. Copy the link from the list under **Tinypath → All Links**.
 3. Set the defaults for new links under **Tinypath → Settings**.
+
+### CSV import
+
+Under **Tinypath → Import** you can download a sample CSV and upload your own file. The first row contains the column names; only `target_url` is required and the order does not matter.
+
+| Column | Content | If empty (new link) |
+|---|---|---|
+| `slug` | Short link without the domain, e.g. `download/brochure` | Random short link |
+| `target_url` | Target URL, or a path on this site such as `/contact` | Not allowed |
+| `redirect_type` | `301`, `302`, `307` or `meta` | Default from the settings |
+| `title` | Title attribute | No title |
+| `anchor_text` | Link text for the shortcode | Short URL is shown |
+| `new_window`, `nofollow`, `forward_params`, `no_referrer` | `1` or `0` (also yes/no, true/false) | Default from the settings |
+| `categories` | Category names separated by commas, missing ones are created | No category |
+
+- Semicolon, comma and tab are detected as delimiters, UTF-8 and Windows-1252 as encodings.
+- Links that already exist are skipped, or updated if **Update existing links** is enabled. When updating, empty cells keep the current value.
+- Rows with errors are listed with their row number, all other rows are imported.
+- Rows without a `slug` create a new random short link on every import.
 
 ### Shortcode
 
@@ -80,6 +100,10 @@ Releases are built by `.github/workflows/release.yml`: pushing a tag `vX.Y.Z` cr
 | `tinypath_is_reserved_slug` | filter | `$reserved, $slug` | Whether a slug cannot be used. |
 
 ## Changelog
+
+### Unreleased
+
+- CSV import for short links with a sample file.
 
 ### 0.1.0 — 2026-12-23
 

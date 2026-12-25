@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tinypath 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/mrclksr2409/Tinypath/issues\n"
-"POT-Creation-Date: 2026-12-23 13:39+0000\n"
+"POT-Creation-Date: 2026-12-25 12:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,88 +18,194 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: includes/class-tinypath-admin.php:87 includes/class-tinypath-admin.php:235
+#: includes/class-tinypath-admin.php:88 includes/class-tinypath-admin.php:238
 msgid "Short Links"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:87 includes/views/edit.php:33
+#: includes/class-tinypath-admin.php:88 includes/views/edit.php:33
+#: includes/views/import.php:30
 msgid "All Links"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:88
+#: includes/class-tinypath-admin.php:89
 #: includes/class-tinypath-links-list-table.php:49 includes/views/edit.php:81
 msgid "Short Link"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:88
+#: includes/class-tinypath-admin.php:89
 msgid "Add New"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:89 includes/class-tinypath.php:72
+#: includes/class-tinypath-admin.php:90 includes/views/import.php:25
+#: includes/views/import.php:118
+msgid "Import Links"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:90 includes/class-tinypath-admin.php:245
+msgid "Import"
+msgstr ""
+
+#: includes/class-tinypath-admin.php:91 includes/class-tinypath.php:72
 msgid "Link Categories"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:89
+#: includes/class-tinypath-admin.php:91
 #: includes/class-tinypath-links-list-table.php:52 includes/views/edit.php:142
 #: includes/views/edit.php:145
 msgid "Categories"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:90 includes/views/settings.php:31
+#: includes/class-tinypath-admin.php:92 includes/views/settings.php:31
 msgid "Tinypath Settings"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:90 includes/class-tinypath-admin.php:126
+#: includes/class-tinypath-admin.php:92 includes/class-tinypath-admin.php:129
 msgid "Settings"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:147
+#: includes/class-tinypath-admin.php:150
 msgid "Delete the selected short links permanently?"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:176
+#: includes/class-tinypath-admin.php:179
 msgid "Links per page"
 msgstr ""
 
 #. translators: %s: site URL
-#: includes/class-tinypath-admin.php:237
+#: includes/class-tinypath-admin.php:240
 #, php-format
 msgid "Short links on %s"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:242
+#: includes/class-tinypath-admin.php:249
 #: includes/class-tinypath-links-list-table.php:189 includes/views/edit.php:39
 msgid "Add New Link"
 msgstr ""
 
 #. translators: %s: number of links
-#: includes/class-tinypath-admin.php:255
+#: includes/class-tinypath-admin.php:262
 #, php-format
 msgid "%s link deleted."
 msgid_plural "%s links deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-tinypath-admin.php:261
+#: includes/class-tinypath-admin.php:268
 msgid "Search links"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:279
+#: includes/class-tinypath-admin.php:286
 msgid "This short link does not exist (anymore)."
 msgstr ""
 
-#: includes/class-tinypath-admin.php:288
+#: includes/class-tinypath-admin.php:295 includes/class-tinypath-admin.php:413
 msgid "You are not allowed to edit short links."
 msgstr ""
 
-#: includes/class-tinypath-admin.php:463
+#: includes/class-tinypath-admin.php:409 includes/class-tinypath-admin.php:437
+msgid "The file is too large."
+msgstr ""
+
+#: includes/class-tinypath-admin.php:434
+msgid "Please choose a CSV file."
+msgstr ""
+
+#: includes/class-tinypath-admin.php:444
+msgid "The file could not be uploaded."
+msgstr ""
+
+#: includes/class-tinypath-admin.php:526
 msgid "Links"
 msgstr ""
 
-#: includes/class-tinypath-admin.php:518
+#: includes/class-tinypath-admin.php:581
 msgid ""
 "Short links need pretty permalinks. Please choose a structure other than "
 "\"Plain\" under Settings → Permalinks."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:28
+msgid "Default from the settings"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:29
+msgid "1 or 0 (also yes/no, true/false)"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:33
+msgid "Short link without the domain, e.g. download/brochure"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:34
+msgid "Random short link"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:37
+msgid "Target URL, or a path on this site such as /contact"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:38
+msgid "Not allowed (required)"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:45 includes/views/edit.php:112
+msgid "Title attribute of the link."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:46
+msgid "No title"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:49 includes/views/edit.php:117
+msgid "Link text when the shortcode is used without its own text."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:50
+msgid "Short URL is shown"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:69
+msgid "Category names, separated by commas. Missing categories are created."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:70
+msgid "No category"
+msgstr ""
+
+#: includes/class-tinypath-importer.php:128
+msgid ""
+"The column \"target_url\" is missing. The first row must contain the column "
+"names as in the sample file."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:131
+msgid "The first row contains a column name more than once."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:134
+#: includes/class-tinypath-importer.php:296
+msgid "The file contains no links."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:175
+msgid ""
+"The row has more cells than the header. Values that contain the delimiter "
+"must be enclosed in quotation marks."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:185
+msgid "This short link appears more than once in the file."
+msgstr ""
+
+#. translators: 1: column name, 2: invalid value
+#: includes/class-tinypath-importer.php:201
+#: includes/class-tinypath-importer.php:211
+#, php-format
+msgid "Invalid value in column \"%1$s\": \"%2$s\"."
+msgstr ""
+
+#: includes/class-tinypath-importer.php:258
+msgid "This is an Excel or ZIP file. Please save the table as CSV first."
 msgstr ""
 
 #: includes/class-tinypath-links-list-table.php:50
@@ -167,35 +273,35 @@ msgstr ""
 msgid "Copy to clipboard"
 msgstr ""
 
-#: includes/class-tinypath-links.php:69
+#: includes/class-tinypath-links.php:107
 msgid ""
 "The short link contains no valid characters. Allowed are letters, numbers "
 "and - _ . /"
 msgstr ""
 
-#: includes/class-tinypath-links.php:71
+#: includes/class-tinypath-links.php:109
 msgid "The short link is too long (maximum 191 characters)."
 msgstr ""
 
-#: includes/class-tinypath-links.php:73
+#: includes/class-tinypath-links.php:111
 msgid ""
 "This short link is reserved by WordPress or already exists as a file or "
 "directory on the server."
 msgstr ""
 
-#: includes/class-tinypath-links.php:77
+#: includes/class-tinypath-links.php:115
 msgid "This short link already exists."
 msgstr ""
 
-#: includes/class-tinypath-links.php:82
+#: includes/class-tinypath-links.php:120
 msgid "Please enter a valid target URL (http or https)."
 msgstr ""
 
-#: includes/class-tinypath-links.php:84
+#: includes/class-tinypath-links.php:122
 msgid "The short link must not redirect to itself."
 msgstr ""
 
-#: includes/class-tinypath-links.php:115
+#: includes/class-tinypath-links.php:153
 msgid "The link could not be saved in the database."
 msgstr ""
 
@@ -359,16 +465,8 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: includes/views/edit.php:112
-msgid "Title attribute of the link."
-msgstr ""
-
 #: includes/views/edit.php:115
 msgid "Anchor Text"
-msgstr ""
-
-#: includes/views/edit.php:117
-msgid "Link text when the shortcode is used without its own text."
 msgstr ""
 
 #: includes/views/edit.php:130
@@ -389,6 +487,103 @@ msgstr ""
 
 #: includes/views/edit.php:154
 msgid "Created when saving. Separate several with commas."
+msgstr ""
+
+#: includes/views/import.php:26
+msgid "Create or update many short links with a CSV file"
+msgstr ""
+
+#. translators: 1: number of created links, 2: number of updated links, 3: number of skipped links, 4: number of rows with errors
+#: includes/views/import.php:44
+#, php-format
+msgid ""
+"Import finished. Created: %1$s, updated: %2$s, skipped because they already "
+"exist: %3$s, rows with errors: %4$s."
+msgstr ""
+
+#. translators: %s: list of column names
+#: includes/views/import.php:54
+#, php-format
+msgid "Unknown columns were ignored: %s"
+msgstr ""
+
+#: includes/views/import.php:64
+msgid "Rows with errors"
+msgstr ""
+
+#: includes/views/import.php:65
+msgid "These rows were not imported. Correct them and import them again."
+msgstr ""
+
+#: includes/views/import.php:73
+msgid "Row"
+msgstr ""
+
+#: includes/views/import.php:74
+msgid "Error"
+msgstr ""
+
+#. translators: %s: number of rows
+#: includes/views/import.php:89
+#, php-format
+msgid "Further rows with errors: %s"
+msgstr ""
+
+#: includes/views/import.php:102
+msgid "CSV File"
+msgstr ""
+
+#: includes/views/import.php:105
+msgid "File"
+msgstr ""
+
+#. translators: %s: file size, e.g. 8 MB
+#: includes/views/import.php:110
+#, php-format
+msgid ""
+"Delimiter (semicolon, comma or tab) and encoding are detected automatically. "
+"Maximum size: %s."
+msgstr ""
+
+#: includes/views/import.php:115
+msgid "Update existing links"
+msgstr ""
+
+#: includes/views/import.php:116
+msgid ""
+"Overwrite links whose short link already exists. Empty cells keep the "
+"current value, clicks are not changed. If disabled, existing links are "
+"skipped."
+msgstr ""
+
+#: includes/views/import.php:125
+msgid "File Structure"
+msgstr ""
+
+#: includes/views/import.php:126
+msgid ""
+"The first row contains the column names. Only target_url is required, the "
+"order of the columns does not matter."
+msgstr ""
+
+#: includes/views/import.php:127
+msgid "Download Sample CSV"
+msgstr ""
+
+#: includes/views/import.php:136
+msgid "Column"
+msgstr ""
+
+#: includes/views/import.php:137
+msgid "Content"
+msgstr ""
+
+#: includes/views/import.php:138
+msgid "If empty (new link)"
+msgstr ""
+
+#: includes/views/import.php:139
+msgid "Example"
 msgstr ""
 
 #: includes/views/settings.php:32
