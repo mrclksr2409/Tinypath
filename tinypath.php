@@ -3,7 +3,7 @@
  * Plugin Name:       Tinypath
  * Plugin URI:        https://github.com/mrclksr2409/Tinypath
  * Description:       URL shortener for your own domain: create short links, redirect them to any target and count the clicks.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Marcel Kaiser
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TINYPATH_VERSION', '0.1.0' );
+define( 'TINYPATH_VERSION', '0.2.0' );
 define( 'TINYPATH_DB_VERSION', '1' );
 define( 'TINYPATH_FILE', __FILE__ );
 define( 'TINYPATH_DIR', plugin_dir_path( __FILE__ ) );

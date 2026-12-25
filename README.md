@@ -101,7 +101,7 @@ Releases are built by `.github/workflows/release.yml`: pushing a tag `vX.Y.Z` cr
 
 ## Changelog
 
-### Unreleased
+### 0.2.0 — 2026-12-25
 
 - CSV import for short links with a sample file.
 
