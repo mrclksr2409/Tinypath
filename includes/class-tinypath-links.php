@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Tinypath_Links {
 
 	const TAXONOMY = 'tinypath_category';
+	const ORDERBY  = array( 'slug', 'target_url', 'clicks', 'created_at' );
 
 	/**
 	 * Name of the links table.
@@ -48,6 +49,73 @@ class Tinypath_Links {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- fixed table name.
 		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::table() . ' WHERE slug = %s', $slug ) );
+	}
+
+	/**
+	 * Number of links that match the filters.
+	 *
+	 * @param string $search   Search text, empty for all links.
+	 * @param int    $category Category ID, 0 for all links.
+	 * @return int
+	 */
+	public static function count( $search = '', $category = 0 ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- prepared by filter_sql().
+		return (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . self::filter_sql( $search, $category ) );
+	}
+
+	/**
+	 * Links that match the filters.
+	 *
+	 * @param string $search   Search text, empty for all links.
+	 * @param int    $category Category ID, 0 for all links.
+	 * @param string $orderby  One of ORDERBY.
+	 * @param string $order    asc or desc.
+	 * @param int    $limit    Maximum number of links.
+	 * @param int    $offset   Number of links to skip.
+	 * @return object[]
+	 */
+	public static function find( $search, $category, $orderby, $order, $limit, $offset ) {
+		global $wpdb;
+
+		$orderby = in_array( $orderby, self::ORDERBY, true ) ? $orderby : 'created_at';
+		$order   = 'asc' === strtolower( $order ) ? 'ASC' : 'DESC';
+		$sql     = 'SELECT * FROM ' . self::filter_sql( $search, $category ) . " ORDER BY {$orderby} {$order}, id {$order}";
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- prepared by filter_sql(), order from a fixed list.
+		return $wpdb->get_results( $sql . $wpdb->prepare( ' LIMIT %d OFFSET %d', $limit, $offset ) );
+	}
+
+	/**
+	 * Prepared table name and WHERE clause for the filters.
+	 *
+	 * @param string $search   Search text, empty for all links.
+	 * @param int    $category Category ID, 0 for all links.
+	 * @return string
+	 */
+	private static function filter_sql( $search, $category ) {
+		global $wpdb;
+
+		$sql = self::table() . ' WHERE 1=1';
+		if ( '' !== $search ) {
+			$like = '%' . $wpdb->esc_like( ltrim( $search, '/' ) ) . '%';
+			$sql .= $wpdb->prepare( ' AND (slug LIKE %s OR target_url LIKE %s OR title LIKE %s OR anchor_text LIKE %s)', $like, $like, $like, $like );
+		}
+		if ( $category ) {
+			$sql .= $wpdb->prepare( " AND id IN (SELECT tr.object_id FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id WHERE tt.taxonomy = %s AND tt.term_id = %d)", self::TAXONOMY, $category );
+		}
+		return $sql;
+	}
+
+	/**
+	 * Published content that is hidden by a short link with the same path.
+	 *
+	 * @param object $link Link row.
+	 * @return string Post title or an empty string.
+	 */
+	public static function shadowed_content( $link ) {
+		$post_id = url_to_postid( self::url( $link ) );
+		return $post_id ? get_the_title( $post_id ) : '';
 	}
 
 	/**

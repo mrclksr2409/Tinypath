@@ -21,6 +21,7 @@ Tinypath turns the domain WordPress runs on into a URL shortener. Create short l
 - **CSV import** — create or update many links at once, with a sample file to download.
 - **Link defaults** — preselected options for new links.
 - **Protection against mistakes** — duplicate slugs, WordPress paths, existing files and links to themselves are rejected; a warning is shown if a short link hides an existing page.
+- **AI access** — manage short links through an MCP plugin (WordPress 6.9+).
 - **Unified admin design** based on WP-Backend UI. German translation included.
 
 ## Requirements
@@ -70,6 +71,20 @@ Under **Tinypath → Import** you can download a sample CSV and upload your own 
 
 Without its own text, the anchor text of the link is used, then the short URL.
 
+### AI access (MCP)
+
+On WordPress 6.9 and higher, Tinypath registers its functions with the Abilities API. A plugin that offers abilities as MCP tools, such as [Easy MCP AI](https://docs.easymcpai.com/), makes them available to AI clients. Tinypath itself opens no additional access to the site.
+
+| Ability | Purpose | Access |
+|---|---|---|
+| `tinypath/links-query` | Search, filter and sort links, including click counts | Read |
+| `tinypath/categories-query` | List link categories | Read |
+| `tinypath/link-create` | Create a short link | Write |
+| `tinypath/link-update` | Change the submitted fields of a link | Write |
+| `tinypath/link-delete` | Delete a link permanently | Destructive |
+
+All abilities require the capability `manage_options`, like the admin pages. In Easy MCP AI you switch them on and off under **Easy MCP AI → Tools**; with its default settings, the two read abilities are switched on automatically and the others stay off until you enable them.
+
 ### Good to know
 
 - Short links take precedence over posts and pages with the same address.
@@ -100,6 +115,10 @@ Releases are built by `.github/workflows/release.yml`: pushing a tag `vX.Y.Z` cr
 | `tinypath_is_reserved_slug` | filter | `$reserved, $slug` | Whether a slug cannot be used. |
 
 ## Changelog
+
+### 0.3.0 — 2026-12-29
+
+- Abilities for AI clients: find, create, change and delete short links through an MCP plugin (WordPress 6.9+).
 
 ### 0.2.0 — 2026-12-25
 

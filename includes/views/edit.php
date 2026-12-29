@@ -58,7 +58,7 @@ $tinypath_options = array(
 	if ( $link && in_array( $message, array( 'created', 'updated' ), true ) ) {
 		$this->notice( 'created' === $message ? __( 'Short link created.', 'tinypath' ) : __( 'Short link updated.', 'tinypath' ), 'success' );
 	}
-	$tinypath_shadowed = $link ? $this->shadowed_content( $link ) : '';
+	$tinypath_shadowed = $link ? Tinypath_Links::shadowed_content( $link ) : '';
 	if ( '' !== $tinypath_shadowed ) {
 		/* translators: %s: title of a post or page */
 		$this->notice( sprintf( __( 'This short link has the same address as "%s". The short link takes precedence, that content can no longer be reached here.', 'tinypath' ), $tinypath_shadowed ), 'warning' );

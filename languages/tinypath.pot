@@ -663,3 +663,31 @@ msgstr ""
 msgid ""
 "Remove all short links, categories and settings when the plugin is deleted."
 msgstr ""
+
+#: includes/class-tinypath-abilities.php:34
+msgid "Create and manage short links."
+msgstr ""
+
+#: includes/class-tinypath-abilities.php:53
+msgid "Find short links"
+msgstr ""
+
+#: includes/class-tinypath-abilities.php:107
+msgid "List link categories"
+msgstr ""
+
+#: includes/class-tinypath-abilities.php:134
+msgid "Create a short link"
+msgstr ""
+
+#: includes/class-tinypath-abilities.php:147
+msgid "Change a short link"
+msgstr ""
+
+#: includes/class-tinypath-abilities.php:161
+msgid "Delete a short link"
+msgstr ""
+
+#: includes/class-tinypath-abilities.php:323
+msgid "The link could not be deleted from the database."
+msgstr ""

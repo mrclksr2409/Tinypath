@@ -370,17 +370,6 @@ class Tinypath_Admin {
 		require TINYPATH_DIR . 'includes/views/edit.php';
 	}
 
-	/**
-	 * Published content that is hidden by a short link with the same path.
-	 *
-	 * @param object $link Link row.
-	 * @return string Post title or an empty string.
-	 */
-	private function shadowed_content( $link ) {
-		$post_id = url_to_postid( Tinypath_Links::url( $link ) );
-		return $post_id ? get_the_title( $post_id ) : '';
-	}
-
 	// Import.
 
 	/**

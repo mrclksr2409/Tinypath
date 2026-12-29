@@ -677,3 +677,31 @@ msgid ""
 msgstr ""
 "Alle Kurzlinks, Kategorien und Einstellungen entfernen, wenn das Plugin "
 "gelöscht wird."
+
+#: includes/class-tinypath-abilities.php:34
+msgid "Create and manage short links."
+msgstr "Kurzlinks anlegen und verwalten."
+
+#: includes/class-tinypath-abilities.php:53
+msgid "Find short links"
+msgstr "Kurzlinks suchen"
+
+#: includes/class-tinypath-abilities.php:107
+msgid "List link categories"
+msgstr "Link-Kategorien auflisten"
+
+#: includes/class-tinypath-abilities.php:134
+msgid "Create a short link"
+msgstr "Kurzlink anlegen"
+
+#: includes/class-tinypath-abilities.php:147
+msgid "Change a short link"
+msgstr "Kurzlink ändern"
+
+#: includes/class-tinypath-abilities.php:161
+msgid "Delete a short link"
+msgstr "Kurzlink löschen"
+
+#: includes/class-tinypath-abilities.php:323
+msgid "The link could not be deleted from the database."
+msgstr "Der Link konnte nicht aus der Datenbank gelöscht werden."

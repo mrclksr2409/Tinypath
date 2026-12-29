@@ -36,6 +36,7 @@ require_once TINYPATH_DIR . 'includes/class-tinypath-options.php';
 require_once TINYPATH_DIR . 'includes/class-tinypath-installer.php';
 require_once TINYPATH_DIR . 'includes/class-tinypath-links.php';
 require_once TINYPATH_DIR . 'includes/class-tinypath-redirector.php';
+require_once TINYPATH_DIR . 'includes/class-tinypath-abilities.php';
 require_once TINYPATH_DIR . 'includes/class-tinypath.php';
 
 /**

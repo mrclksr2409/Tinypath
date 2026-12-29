@@ -93,8 +93,6 @@ class Tinypath_Links_List_Table extends WP_List_Table {
 	 * @return void
 	 */
 	public function prepare_items() {
-		global $wpdb;
-
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only filters.
 		$search   = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 		$category = isset( $_GET['category'] ) ? absint( $_GET['category'] ) : 0;
@@ -102,45 +100,17 @@ class Tinypath_Links_List_Table extends WP_List_Table {
 		$order    = isset( $_GET['order'] ) && 'asc' === sanitize_key( wp_unslash( $_GET['order'] ) ) ? 'ASC' : 'DESC';
 		// phpcs:enable
 
-		if ( ! in_array( $orderby, array( 'slug', 'target_url', 'clicks', 'created_at' ), true ) ) {
-			$orderby = 'created_at';
-		}
-
-		$where  = array( '1=1' );
-		$params = array();
-		if ( '' !== $search ) {
-			$like    = '%' . $wpdb->esc_like( ltrim( $search, '/' ) ) . '%';
-			$where[] = '(slug LIKE %s OR target_url LIKE %s OR title LIKE %s OR anchor_text LIKE %s)';
-			$params  = array_fill( 0, 4, $like );
-		}
-		if ( $category ) {
-			$where[]  = "id IN (SELECT tr.object_id FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id WHERE tt.taxonomy = %s AND tt.term_id = %d)";
-			$params[] = Tinypath_Links::TAXONOMY;
-			$params[] = $category;
-		}
-
 		$per_page = $this->get_items_per_page( Tinypath_Admin::PER_PAGE, 20 );
-		$from     = Tinypath_Links::table() . ' WHERE ' . implode( ' AND ', $where );
-
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders -- fixed fragments with placeholders.
-		$count = "SELECT COUNT(*) FROM {$from}";
-		$total = (int) $wpdb->get_var( $params ? $wpdb->prepare( $count, $params ) : $count );
 
 		// Before the query: redirects to the last page if the requested one does not exist (e.g. after deleting).
 		$this->set_pagination_args(
 			array(
-				'total_items' => $total,
+				'total_items' => Tinypath_Links::count( $search, $category ),
 				'per_page'    => $per_page,
 			)
 		);
 
-		$this->items = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT * FROM {$from} ORDER BY {$orderby} {$order}, id {$order} LIMIT %d OFFSET %d",
-				array_merge( $params, array( $per_page, ( $this->get_pagenum() - 1 ) * $per_page ) )
-			)
-		);
-		// phpcs:enable
+		$this->items = Tinypath_Links::find( $search, $category, $orderby, $order, $per_page, ( $this->get_pagenum() - 1 ) * $per_page );
 
 		if ( $this->items ) {
 			$terms = wp_get_object_terms( wp_list_pluck( $this->items, 'id' ), Tinypath_Links::TAXONOMY, array( 'fields' => 'all_with_object_id' ) );

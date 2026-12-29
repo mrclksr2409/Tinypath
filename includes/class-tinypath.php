@@ -40,6 +40,8 @@ final class Tinypath {
 		add_action( 'plugins_loaded', array( 'Tinypath_Installer', 'maybe_install' ) );
 		add_action( 'init', array( 'Tinypath_Redirector', 'maybe_redirect' ), 5 );
 		add_action( 'init', array( $this, 'init' ) );
+		add_action( 'wp_abilities_api_categories_init', array( 'Tinypath_Abilities', 'register_category' ) );
+		add_action( 'wp_abilities_api_init', array( 'Tinypath_Abilities', 'register' ) );
 
 		if ( is_admin() ) {
 			require_once TINYPATH_DIR . 'includes/class-tinypath-admin.php';
